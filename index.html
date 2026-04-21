@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BluePeak Web Design</title>
+  <meta name="description" content="BluePeak Web Design creates modern, fast, high-converting websites for businesses in the Philippines and worldwide." />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #08111f;
+      color: #eef4ff;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    .bg {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(0,183,255,.18), transparent 28%),
+        radial-gradient(circle at 80% 25%, rgba(0,119,255,.16), transparent 30%),
+        radial-gradient(circle at 50% 85%, rgba(0,87,255,.14), transparent 35%),
+        linear-gradient(180deg, #08111f 0%, #0a1730 45%, #08111f 100%);
+    }
+
+    .grid-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background-image:
+        linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
+      background-size: 40px 40px;
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,.9), rgba(0,0,0,.25));
+    }
+
+    .container {
+      width: min(1180px, 92%);
+      margin: 0 auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 99;
+      backdrop-filter: blur(14px);
+      background: rgba(5, 12, 24, .72);
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 0;
+      gap: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      letter-spacing: .4px;
+      font-size: 1.1rem;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #1ecbff, #2563ff);
+      box-shadow: 0 0 30px rgba(37,99,255,.42);
+      display: grid;
+      place-items: center;
+      color: white;
+      font-size: 1.1rem;
+      font-weight: 900;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      color: #d7e7ff;
+      font-size: .95rem;
+    }
+
+    .nav-links a:hover { color: #6ddcff; }
+
+    .hero {
+      padding: 90px 0 70px;
+      min-height: calc(100vh - 80px);
+      display: grid;
+      align-items: center;
+    }
+
+    .hero-wrap {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 9px 16px;
+      border: 1px solid rgba(109,220,255,.28);
+      border-radius: 999px;
+      background: rgba(12, 26, 51, .68);
+      color: #91e8ff;
+      margin-bottom: 18px;
+      font-size: .92rem;
+      box-shadow: inset 0 0 22px rgba(255,255,255,.03);
+    }
+
+    h1 {
+      font-size: clamp(2.4rem, 6vw, 5rem);
+      line-height: 1.04;
+      margin-bottom: 18px;
+      max-width: 700px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(90deg, #ffffff, #8fe8ff, #5aa3ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero p {
+      color: #c7d7ee;
+      max-width: 630px;
+      font-size: 1.05rem;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 30px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 22px;
+      border-radius: 14px;
+      font-weight: 700;
+      transition: .25s ease;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #1ecbff, #2563ff);
+      color: white;
+      box-shadow: 0 12px 30px rgba(37,99,255,.35);
+    }
+
+    .btn-primary:hover { transform: translateY(-2px); }
+
+    .btn-secondary {
+      background: rgba(255,255,255,.04);
+      border-color: rgba(255,255,255,.10);
+      color: #ecf5ff;
+    }
+
+    .btn-secondary:hover { background: rgba(255,255,255,.08); }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(120px, 1fr));
+      gap: 14px;
+      max-width: 560px;
+    }
+
+    .stat-card, .glass-card, .service-card, .project-card, .contact-card {
+      background: rgba(12, 22, 42, .7);
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 24px;
+      box-shadow: 0 18px 60px rgba(0,0,0,.22);
+      backdrop-filter: blur(14px);
+    }
+
+    .stat-card {
+      padding: 18px;
+    }
+
+    .stat-card strong {
+      display: block;
+      font-size: 1.6rem;
+      color: #fff;
+    }
+
+    .stat-card span {
+      color: #a8bdd9;
+      font-size: .92rem;
+    }
+
+    .hero-card {
+      padding: 26px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      top: -90px;
+      right: -70px;
+      background: radial-gradient(circle, rgba(30,203,255,.55), transparent 65%);
+    }
+
+    .orb {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 30px;
+      background:
+        radial-gradient(circle at 35% 35%, rgba(255,255,255,.85), rgba(255,255,255,.08) 10%, transparent 11%),
+        radial-gradient(circle at 50% 50%, #1ecbff 0%, #2563ff 46%, #0c1430 68%, #08111f 100%);
+      border: 1px solid rgba(255,255,255,.12);
+      position: relative;
+      box-shadow: inset 0 0 70px rgba(255,255,255,.08), 0 0 50px rgba(37,99,255,.25);
+      overflow: hidden;
+    }
+
+    .orb::before {
+      content: "";
+      position: absolute;
+      inset: 12%;
+      border: 1px solid rgba(255,255,255,.16);
+      border-radius: 50%;
+      animation: rotate 18s linear infinite;
+    }
+
+    .orb::after {
+      content: "";
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 0 20px rgba(255,255,255,.9);
+      top: 18%;
+      right: 18%;
+      animation: float 4s ease-in-out infinite;
+    }
+
+    @keyframes rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+    @keyframes pulse { 0%,100% { opacity: .8; } 50% { opacity: 1; } }
+
+    section { padding: 80px 0; }
+
+    .section-head {
+      margin-bottom: 28px;
+      max-width: 760px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      margin-bottom: 12px;
+    }
+
+    .section-head p { color: #bfd0e8; }
+
+    .services-grid,
+    .project-grid,
+    .contact-grid,
+    .about-grid {
+      display: grid;
+      gap: 22px;
+    }
+
+    .services-grid { grid-template-columns: repeat(3, 1fr); }
+    .project-grid { grid-template-columns: 1.05fr .95fr; }
+    .about-grid { grid-template-columns: 1fr 1fr; align-items: center; }
+    .contact-grid { grid-template-columns: .95fr 1.05fr; }
+
+    .service-card, .project-card, .contact-card, .glass-card {
+      padding: 26px;
+    }
+
+    .icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      font-size: 1.35rem;
+      background: linear-gradient(135deg, rgba(30,203,255,.16), rgba(37,99,255,.22));
+      border: 1px solid rgba(255,255,255,.08);
+      margin-bottom: 16px;
+    }
+
+    .service-card h3, .project-card h3, .glass-card h3, .contact-card h3 { margin-bottom: 10px; }
+    .service-card p, .project-card p, .glass-card p, .contact-card p { color: #bed0e8; }
+
+    ul.feature-list {
+      list-style: none;
+      margin-top: 18px;
+      display: grid;
+      gap: 10px;
+    }
+
+    ul.feature-list li {
+      color: #e6f0fd;
+      padding-left: 22px;
+      position: relative;
+    }
+
+    ul.feature-list li::before {
+      content: "✔";
+      position: absolute;
+      left: 0;
+      color: #7ce7ff;
+    }
+
+    .project-preview {
+      min-height: 360px;
+      border-radius: 28px;
+      background:
+        radial-gradient(circle at 70% 20%, rgba(30,203,255,.30), transparent 25%),
+        linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.03)),
+        linear-gradient(135deg, #0a1730, #0d1e40 45%, #0b1328);
+      border: 1px solid rgba(255,255,255,.1);
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      padding: 24px;
+    }
+
+    .project-preview::before {
+      content: "VIEWLINK";
+      position: absolute;
+      top: 22px;
+      left: 22px;
+      font-weight: 900;
+      font-size: clamp(1.5rem, 4vw, 2.6rem);
+      letter-spacing: 1px;
+      color: rgba(255,255,255,.95);
+    }
+
+    .project-preview::after {
+      content: "Satellite Internet • CCTV • Cable TV • Network Installation";
+      position: absolute;
+      top: 70px;
+      left: 22px;
+      color: #a9dcff;
+      max-width: 360px;
+      font-size: .95rem;
+    }
+
+    .project-chip-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .chip {
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.09);
+      border: 1px solid rgba(255,255,255,.1);
+      color: #eff7ff;
+      font-size: .88rem;
+    }
+
+    .about-box {
+      position: relative;
+      min-height: 320px;
+      border-radius: 28px;
+      border: 1px solid rgba(255,255,255,.08);
+      background:
+        radial-gradient(circle at 30% 30%, rgba(30,203,255,.28), transparent 20%),
+        radial-gradient(circle at 70% 65%, rgba(37,99,255,.20), transparent 24%),
+        rgba(12,22,42,.65);
+      overflow: hidden;
+    }
+
+    .about-box::before,
+    .about-box::after {
+      content: "";
+      position: absolute;
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 50%;
+    }
+
+    .about-box::before {
+      width: 260px;
+      height: 260px;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      animation: rotate 26s linear infinite;
+    }
+
+    .about-box::after {
+      width: 170px;
+      height: 170px;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      animation: rotate 14s linear infinite reverse;
+    }
+
+    .floating-card {
+      position: absolute;
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: rgba(7, 15, 30, .88);
+      border: 1px solid rgba(255,255,255,.1);
+      box-shadow: 0 15px 40px rgba(0,0,0,.25);
+      animation: pulse 4s ease-in-out infinite;
+    }
+
+    .fc1 { top: 22px; left: 22px; }
+    .fc2 { right: 22px; top: 110px; }
+    .fc3 { bottom: 22px; left: 50%; transform: translateX(-50%); }
+
+    form {
+      display: grid;
+      gap: 14px;
+      margin-top: 10px;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 15px 16px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,.1);
+      background: rgba(255,255,255,.04);
+      color: #fff;
+      outline: none;
+    }
+
+    input::placeholder, textarea::placeholder { color: #a6bad4; }
+
+    textarea { min-height: 140px; resize: vertical; }
+
+    footer {
+      padding: 28px 0 38px;
+      color: #a7bcda;
+      border-top: 1px solid rgba(255,255,255,.08);
+      background: rgba(3, 8, 18, .72);
+    }
+
+    .footer-wrap {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .socials {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .socials a {
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(255,255,255,.08);
+    }
+
+    .socials a:hover { background: rgba(255,255,255,.08); }
+
+    @media (max-width: 980px) {
+      .hero-wrap,
+      .services-grid,
+      .project-grid,
+      .contact-grid,
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero { padding-top: 60px; }
+    }
+
+    @media (max-width: 640px) {
+      .nav { flex-direction: column; align-items: flex-start; }
+      .stats { grid-template-columns: 1fr; }
+      .hero-actions { flex-direction: column; align-items: stretch; }
+      .btn { width: 100%; }
+      .service-card, .project-card, .glass-card, .contact-card { padding: 22px; }
+      h1 { font-size: 2.3rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg"></div>
+  <div class="grid-overlay"></div>
+
+  <header>
+    <div class="container nav">
+      <a href="#home" class="brand">
+        <div class="brand-mark">BP</div>
+        <span>BluePeak Web Design</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#services">Services</a>
+        <a href="#project">Featured Project</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-wrap">
+        <div>
+          <div class="badge">Modern websites for businesses in the Philippines and worldwide</div>
+          <h1>Build a <span class="gradient-text">stronger online presence</span> with BluePeak.</h1>
+          <p>
+            We design fast, modern, high-converting websites that help businesses look more professional,
+            earn trust, and turn visitors into real clients.
+          </p>
+          <div class="hero-actions">
+            <a href="#contact" class="btn btn-primary">Start Your Website</a>
+            <a href="#project" class="btn btn-secondary">See Our First Client</a>
+          </div>
+          <div class="stats">
+            <div class="stat-card">
+              <strong>Modern</strong>
+              <span>Clean premium design</span>
+            </div>
+            <div class="stat-card">
+              <strong>Fast</strong>
+              <span>Mobile-ready pages</span>
+            </div>
+            <div class="stat-card">
+              <strong>Built to Convert</strong>
+              <span>For real business growth</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-card hero-card">
+          <div class="orb"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <div class="section-head">
+          <h2>What BluePeak can build for your business</h2>
+          <p>
+            Clean design, strong messaging, and a professional look that helps your brand stand out online.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card">
+            <div class="icon">💻</div>
+            <h3>Business Websites</h3>
+            <p>Professional websites for service businesses, startups, personal brands, and local companies.</p>
+          </article>
+
+          <article class="service-card">
+            <div class="icon">📱</div>
+            <h3>Mobile-Responsive Design</h3>
+            <p>Your website will look clean, sharp, and easy to use on desktop, tablet, and mobile.</p>
+          </article>
+
+          <article class="service-card">
+            <div class="icon">⚡</div>
+            <h3>Landing Pages</h3>
+            <p>Focused pages designed to attract inquiries, messages, bookings, and real customer actions.</p>
+          </article>
+
+          <article class="service-card">
+            <div class="icon">🎯</div>
+            <h3>Conversion-Focused Layout</h3>
+            <p>We structure each section so visitors quickly understand your offer and know what to do next.</p>
+          </article>
+
+          <article class="service-card">
+            <div class="icon">🤖</div>
+            <h3>Automation Ready</h3>
+            <p>Add contact forms, chatbot integrations, lead capture, and future automation tools when needed.</p>
+          </article>
+
+          <article class="service-card">
+            <div class="icon">✨</div>
+            <h3>Premium Visual Direction</h3>
+            <p>Modern gradients, strong branding, polished sections, and a premium style that fits your market.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="project">
+      <div class="container">
+        <div class="section-head">
+          <h2>Featured Project: Viewlink</h2>
+          <p>
+            Our first client win — a modern business website built to present services clearly and make it easier for customers to connect.
+          </p>
+        </div>
+
+        <div class="project-grid">
+          <div class="project-preview">
+            <div class="project-chip-wrap">
+              <span class="chip">Satellite Internet</span>
+              <span class="chip">CCTV</span>
+              <span class="chip">Cable TV</span>
+              <span class="chip">Network Installation</span>
+            </div>
+          </div>
+
+          <div class="project-card">
+            <h3>First Client. First Win. More to Come.</h3>
+            <p>
+              We created a clean, modern website for Viewlink to showcase its services and help build trust with potential customers.
+            </p>
+            <ul class="feature-list">
+              <li>Clear service presentation</li>
+              <li>Modern hero section and business layout</li>
+              <li>Mobile-friendly structure</li>
+              <li>Strong call-to-action areas</li>
+              <li>Professional look for social proof</li>
+            </ul>
+            <div style="margin-top:22px;">
+              <a href="#contact" class="btn btn-primary">Get a Website Like This</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container about-grid">
+        <div>
+          <div class="section-head">
+            <h2>Why choose BluePeak</h2>
+            <p>
+              We focus on websites that do more than just look good. They help your business appear credible, professional, and ready for growth.
+            </p>
+          </div>
+          <ul class="feature-list">
+            <li>Designed to match your business brand</li>
+            <li>Built for trust, clarity, and client conversion</li>
+            <li>Perfect for local and international service businesses</li>
+            <li>Simple, premium, and easy to understand</li>
+            <li>Great fit for Facebook page promotion and lead generation</li>
+          </ul>
+        </div>
+
+        <div class="about-box">
+          <div class="floating-card fc1">🌐 Premium business presence</div>
+          <div class="floating-card fc2">🚀 Modern and mobile-ready</div>
+          <div class="floating-card fc3">📩 Built to generate inquiries</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container contact-grid">
+        <div class="contact-card">
+          <h3>Let’s build your website</h3>
+          <p>
+            Ready to upgrade your online presence? Send your business name, what you need, and the kind of website you want.
+          </p>
+          <ul class="feature-list">
+            <li>Business websites</li>
+            <li>Landing pages</li>
+            <li>Personal brand pages</li>
+            <li>Portfolio websites</li>
+          </ul>
+        </div>
+
+        <div class="contact-card">
+          <h3>Send an inquiry</h3>
+          <form onsubmit="sendToFacebook(event)">
+            <input type="text" id="name" placeholder="Your name" required>
+            <input type="text" id="business" placeholder="Business name">
+            <input type="email" id="email" placeholder="Email address" required>
+            <textarea id="message" placeholder="Tell us what kind of website you need" required></textarea>
+            <button type="submit" class="btn btn-primary">Message BluePeak</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-wrap">
+      <div>
+        <strong style="color:#eef6ff;">BluePeak Web Design</strong><br>
+        Crafted to help businesses stand out online.
+      </div>
+      <div class="socials">
+        <a href="https://www.facebook.com/profile.php?id=61577454103303" target="_blank">Facebook Page</a>
+        <a href="#contact">Start a Project</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function sendToFacebook(event) {
+      event.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const business = document.getElementById('business').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+
+      const text = `Hello BluePeak!%0A%0AName: ${encodeURIComponent(name)}%0ABusiness: ${encodeURIComponent(business)}%0AEmail: ${encodeURIComponent(email)}%0AMessage: ${encodeURIComponent(message)}`;
+      const fbUrl = `https://m.me/61577454103303?ref=website_inquiry&text=${text}`;
+      window.open(fbUrl, '_blank');
+    }
+  </script>
+</body>
+</html>
